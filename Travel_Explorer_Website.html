@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            margin-top: 1rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #ee5a5a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2d3436;
+            font-size: 2rem;
+        }
+
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .destination-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            color: #2d3436;
+        }
+
+        .card-content p {
+            color: #636e72;
+            margin-bottom: 1rem;
+        }
+
+        .weather-info {
+            display: flex;
+            align-items: center;
+            color: #0984e3;
+            font-weight: 500;
+        }
+
+        .weather-info i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #00b894;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #00a382;
+        }
+
+        .featured {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .featured h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .featured p {
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .featured-btn {
+            background: #fdbb2d;
+            color: #2d3436;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .featured-btn:hover {
+            background: #fca311;
+        }
+
+        footer {
+            background: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin: 1rem 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 1rem 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #fdbb2d;
+        }
+
+        @media (max-width: 768px) {
+            .destinations {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .featured h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-box input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .search-box button {
+                border-radius: 30px;
+            }
+            
+            .destinations {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-globe-americas"></i>
+            <h1>Travel Explorer</h1>
+        </div>
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search for destinations...">
+                <button id="search-btn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="featured">
+        <h2>Discover Your Next Adventure</h2>
+        <p>Explore breathtaking destinations around the world with detailed information, stunning photos, and real-time weather data to plan your perfect trip.</p>
+        <a href="#destinations" class="featured-btn">Explore Destinations</a>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title" id="destinations">Popular Destinations</h2>
+        <div class="destinations" id="destinations-container">
+            <!-- Destination cards will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>Travel Explorer</h3>
+            <p>Plan your next trip with ease and confidence</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+            <p>&copy; 2023 Travel Explorer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample destination data
+        const destinations = [
+            {
+                name: "Paris, France",
+                description: "The City of Light known for its art, fashion, gastronomy and culture.",
+                image: "https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                weather: { temp: 18, condition: "Partly Cloudy" }
+            },
+            {
+                name: "Kyoto, Japan",
+                description: "Famous for its numerous classical Buddhist temples, gardens, and traditional architecture.",
+                image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                weather: { temp: 22, condition: "Sunny" }
+            },
+            {
+                name: "Santorini, Greece",
+                description: "Known for its whitewashed, cubiform houses and beautiful sunsets.",
+                image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                weather: { temp: 26, condition: "Clear Sky" }
+            },
+            {
+                name: "New York, USA",
+                description: "The concrete jungle where dreams are made of, with iconic landmarks and vibrant energy.",
+                image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                weather: { temp: 15, condition: "Cloudy" }
+            },
+            {
+                name: "Machu Picchu, Peru",
+                description: "An ancient Incan city set high in the Andes Mountains, with stunning ruins and views.",
+                image: "https://images.unsplash.com/photo-1587595431973-160d0d94add1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                weather: { temp: 12, condition: "Sunny" }
+            },
+            {
+                name: "Sydney, Australia",
+                description: "A vibrant coastal city known for its Sydney Opera House, beautiful harbor, and beaches.",
+                image: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                weather: { temp: 20, condition: "Partly Cloudy" }
+            }
+        ];
+
+        // Function to display destinations
+        function displayDestinations(destinationsArray) {
+            const container = document.getElementById('destinations-container');
+            container.innerHTML = '';
+            
+            destinationsArray.forEach(destination => {
+                const card = document.createElement('div');
+                card.className = 'destination-card';
+                
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${destination.image}" alt="${destination.name}">
+                    </div>
+                    <div class="card-content">
+                        <h3>${destination.name}</h3>
+                        <p>${destination.description}</p>
+                        <div class="weather-info">
+                            <i class="fas fa-temperature-high"></i>
+                            <span>${destination.weather.temp}°C - ${destination.weather.condition}</span>
+                        </div>
+                        <a href="#" class="btn">Explore More</a>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Initial display of all destinations
+        displayDestinations(destinations);
+
+        // Search functionality
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            
+            if (searchTerm.trim() === '') {
+                displayDestinations(destinations);
+                return;
+            }
+            
+            const filteredDestinations = destinations.filter(destination => 
+                destination.name.toLowerCase().includes(searchTerm) || 
+                destination.description.toLowerCase().includes(searchTerm)
+            );
+            
+            displayDestinations(filteredDestinations);
+        });
+
+        // Allow pressing Enter to search
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('search-btn').click();
+            }
+        });
+
+        // In a real implementation, we would fetch data from the APIs:
+        /*
+        // Unsplash API (would require an API key)
+        async function fetchDestinationImage(query) {
+            const accessKey = 'YOUR_UNSPLASH_ACCESS_KEY';
+            const response = await fetch(`https://api.unsplash.com/search/photos?query=${query}&client_id=${accessKey}`);
+            const data = await response.json();
+            return data.results[0].urls.regular;
+        }
+
+        // OpenWeatherMap API (would require an API key)
+        async function fetchWeatherData(city) {
+            const apiKey = 'YOUR_OPENWEATHERMAP_API_KEY';
+            const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`);
+            const data = await response.json();
+            return {
+                temp: Math.round(data.main.temp),
+                condition: data.weather[0].main
+            };
+        }
+        */
+    </script>
+</body>
+</html>
